@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Casino</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+    body {
+      background: #111;
+      color: white;
+      text-align: center;
+      font-family: Arial;
+    }
+
+    button {
+      padding: 15px;
+      font-size: 20px;
+      margin-top: 20px;
+      border-radius: 10px;
+    }
+
+    .slot {
+      font-size: 40px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🎰 Casino</h1>
+
+<div class="slot" id="slot">❓ ❓ ❓</div>
+
+<button onclick="spin()">SPIN</button>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.expand();
+
+const symbols = ["🍒","🍋","🍊","⭐","7️⃣"];
+
+function spin() {
+    let r1 = symbols[Math.floor(Math.random()*symbols.length)];
+    let r2 = symbols[Math.floor(Math.random()*symbols.length)];
+    let r3 = symbols[Math.floor(Math.random()*symbols.length)];
+
+    document.getElementById("slot").innerText = `${r1} ${r2} ${r3}`;
+
+    tg.sendData(JSON.stringify({
+        action: "spin",
+        result: [r1, r2, r3]
+    }));
+}
+</script>
+
+</body>
+</html>
